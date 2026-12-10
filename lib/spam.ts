@@ -213,6 +213,17 @@ export function detectSpam(input: {
   const combined = `${input.name}\n${input.email}\n${input.phone ?? ''}\n${input.message}`;
   if (hasSpamKeyword(combined)) return 'keyword';
   if (isForeignScriptSpam(combined)) return 'script';
-  if (isGibberish(input.name) || isGibberish(input.message)) return 'gibberish';
+  if (isGibberish(input.name) || isGibberish(input.message) || isAdSpam(input.name, [input.name, input.message, input.email].join(' '))) return 'gibberish';
   return null;
+}
+
+// Werbe-Spam über Kontaktformulare (z. B. "Tan-Through-Bikinis", Dez. 2026):
+// Name ohne einen einzigen Buchstaben (z. B. "999999999") oder bekannte Spam-Domains.
+// Einen einzelnen Link erlaubt diese Seite bewusst (siehe countLinks), daher hier keine Link-Regel.
+// Funktionsdeklaration am Dateiende ist gehoistet und überall nutzbar.
+function isAdSpam(name: any, text: any): boolean {
+  const n = String(name || '').trim();
+  if (n && !/\p{L}/u.test(n)) return true;
+  const t = String(text || '').toLowerCase();
+  return ['tanthroughswim.store', 'keemail.me'].some(d => t.includes(d));
 }
