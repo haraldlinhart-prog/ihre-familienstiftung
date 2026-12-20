@@ -10,6 +10,7 @@ import { organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
+import Pan21Counter from './Pan21Counter';
 const display = Newsreader({
   subsets: ['latin'],
   display: 'swap',
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="inhalt">{children}</main>
         <Footer />
         <CookieBanner />
+        <Pan21Counter />
       </body>
     </html>
   );
